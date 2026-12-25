@@ -97,7 +97,7 @@ def links(relative):
 
 class CoreTest(unittest.TestCase):
     def test_exact_inventory_and_script_placement(self):
-        expected = CORE_PATHS | {'skills/README.md', 'scripts/harness/README.md', 'tests/test_core.py'}
+        expected = CORE_PATHS | {'skills/README.md', 'scripts/harness/README.md', 'tests/test_core.py', 'tests/test_adapters.py'}
         actual = {p.relative_to(ROOT).as_posix() for directory in ('skills', 'scripts/harness', 'tests')
                   for p in (ROOT / directory).rglob('*') if p.is_file()}
         self.assertEqual(expected, actual)

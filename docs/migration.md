@@ -1,8 +1,8 @@
 # Migration
 
-Carry forward behavior and responsibility, not host layout, provider-specific names, or private state. The native English core and offline Python checks below are supplied. Host adapters, specialization implementations, router remapping, and integration tests are pending. The table below maps responsibilities. The [portable source inventory](#portable-source-inventory) at the end records how sanitized source groups and members were carried forward or deferred. Neither replaces the router switch gate.
+Carry forward behavior and responsibility, not host layout, provider-specific names, or private state. The native English core and offline Python checks below are supplied. Five opt-in [host adapter contracts](../adapters/README.md) are supplied as Markdown only. Host integration, specialization implementations, router remapping, and integration tests are pending. The table below maps responsibilities. The [portable source inventory](#portable-source-inventory) at the end records how sanitized source groups and members were carried forward or deferred. Neither replaces the router switch gate.
 
-Use the [migration procedure](../skills/development-orchestration/references/migrations-and-improvements.md) to freeze and characterize the approved baseline, isolate compatibility changes, and compare justified improvements separately. Offline core tests do not demonstrate runtime parity or satisfy the router switch gate.
+Use the [migration procedure](../skills/development-orchestration/references/migrations-and-improvements.md) to freeze and characterize the approved baseline, isolate compatibility changes, and compare justified improvements separately. Offline core and adapter documentation tests do not demonstrate runtime parity, activate a host, or satisfy the router switch gate.
 
 | Source responsibility | Portable destination | Depends on |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Use the [migration procedure](../skills/development-orchestration/references/mig
 | Test-first work, diagnosis, and behavior checks | Test-driven development, systematic debugging, and functional testing | Expected behavior, a reproducible case, and an appropriate test surface |
 | Review, verification, and outcome reporting | Code review and [harness scripts](../scripts/harness/README.md) | Candidate, acceptance criteria, and evidence; independence when required |
 | Estimates and documentation | Technical estimation and technical documentation | Bounded scope, dependencies, and verified facts; the estimation validator and its tests stay with estimation |
-| Host integration and optional domain workflows (pending) | [Adapters](../adapters/README.md) and [specializations](../specializations/README.md) | Core workflow contracts, local permissions, and the selected host or domain prerequisites |
+| Host integration (contracts supplied; live proof pending) and optional domain workflows (pending) | [Adapters](../adapters/README.md) and [specializations](../specializations/README.md) | Core workflow contracts, local permissions, and the selected host or domain prerequisites |
 
 ## Router plugin switch gate
 

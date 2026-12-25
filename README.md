@@ -7,4 +7,4 @@ This repository defines a portable way to scope, deliver, and verify development
 - [Installation](docs/installation.md): inspection without activation.
 - [Migration](docs/migration.md): what to carry forward and what must pass before a switch.
 
-Included: [core skills](skills/README.md), [harness checks](scripts/harness/README.md), and the estimated-effort CSV validator with synthetic examples. Pending: [host adapters](adapters/README.md), [specializations](specializations/README.md), router remapping and integration tests. Offline checks do not establish runtime parity. See the [changelog](CHANGELOG.md) for unreleased changes.
+Included: [core skills](skills/README.md), [harness checks](scripts/harness/README.md), the estimated-effort CSV validator with synthetic examples, and five [opt-in host adapter contracts](adapters/README.md). The adapters are documentation only; selecting one requires an explicit decision per objective. Pending: [specializations](specializations/README.md), router remapping and host integration tests. Offline checks do not establish runtime parity. See the [changelog](CHANGELOG.md) for unreleased changes.
