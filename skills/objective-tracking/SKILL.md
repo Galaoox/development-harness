@@ -19,7 +19,7 @@ Use before concrete work, after interruption or compaction, and when verifying a
 
 ## Resume before asking
 
-Read the most recent verified current record, not merely the last chronological entry. Restore the objective revision, writer and evidence; reconcile them with the actual checkout, parent approvals and active processes. If the objective ID is unresolved, mark it provisional and reconcile it with the plan; do not derive one from a branch. Recover available facts before asking only for the decision, permission or missing identity that still blocks progress. Do not start a duplicate process or repeat an uncertain write.
+Read the most recent verified current record, not merely the last chronological entry. Restore the objective, approved guidance pin, exact candidate, writer and evidence; reconcile them with the actual checkout, current permissions and active processes. Keep objective and project IDs independent of both the guidance pin and the candidate. If the objective ID is unresolved, mark it provisional and reconcile it with the plan; do not derive one from a branch or methodology revision. Recover available facts before asking only for the decision, permission or missing identity that still blocks progress. Do not start a duplicate process or repeat an uncertain write. A guidance update does not resume an assignment; follow the [update and continuation gate](../development-orchestration/SKILL.md#updating-guidance).
 
 ## Procedure
 
@@ -27,7 +27,7 @@ Maintain seven named current fields, with a distinct chronological history of ev
 
 | Field | What to record |
 | --- | --- |
-| Objective | ID and approved revision, consumer, observable result and exclusions. |
+| Objective | Objective ID and approved scope revision, project ID if applicable, consumer, observable result and exclusions; separately, approved guidance source and revision for the assignment. |
 | Status | Current state, verdict if known, last verified milestone and blocker. |
 | Writer | Responsible writer, model, effort, tier and session if applicable; control of active processes. |
 | Permissions | Approved roots and effects, test scope, notices and delivery limits; separate publication gates. |

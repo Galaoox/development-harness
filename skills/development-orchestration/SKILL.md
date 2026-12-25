@@ -19,7 +19,15 @@ Classify the request before mobilizing anyone: a consultation, estimate, diagnos
 
 ## Current instructions per objective
 
-For concrete work, recover [objective tracking](../objective-tracking/SKILL.md) first, including after compaction or a session change. Retrieve the approved objective revision and its guidance from the recorded source. Compare the full effective instructions and their source identities against that revision; neither a version label nor a keyword hit, recap, or familiar name establishes equivalence. Resolve and read the entire linked section that governs each upcoming decision. Pin the same revision for deferred reading and for the Developer and Verifier. If instructions have changed, record the difference, impact and approvals, and reconcile deliberately before acting. Do not silently switch revisions.
+For concrete work, recover [objective tracking](../objective-tracking/SKILL.md) first, including after compaction or a session change. Pin the approved guidance source and revision for the active assignment, separately from the objective or project identity and exact candidate. Compare full effective instructions and source identities; a version label, keyword hit, recap or familiar name is not proof. Use the same pin for deferred reads, handoffs and the Developer and Verifier. Do not silently switch revisions.
+
+The Orchestrator applies configured local requirements on every applicable entry, including a direct qualified read. Where local supplements are required, verify that the required local adapter was loaded at startup and consult its private supplement registry. Resolve the applicable pair by exact qualified shared name and local supplement path; stop the affected step if the registry or applicable mapping is missing or ambiguous. Read the approved shared entry, applicable supplements and relevant linked sections before the governed work. A local entry that delegates must invoke the exact qualified shared entry first as its sole shared method, keeping stricter applicable requirements without a delegation loop. If the required local adapter was not loaded at startup or a required source or reference is missing, unreadable, or shadowed by different bytes, stop the affected step; do not substitute other guidance. Give the Developer and Verifier only the permitted constraints and verify that each applies them without disclosing private configuration. The method itself grants no authority.
+
+### Updating guidance
+
+1. Only the Owner may request a guidance update. An authorized assistant may run the Git update only on the Owner’s explicit request, never on a schedule. Do not update during active work. Close the prior assignment first: reconcile its actual effects and evidence and end active ownership, including any writer processes.
+2. Verify the approved source checkout, remote, branch and upstream, a clean index and worktree, and no active assignment or writer. Update from the approved upstream by fast-forward only. Then verify the resulting full revision, resolved sources and bytes, including required references and local requirements. Stop on a failed prerequisite or mismatch; there is no fallback.
+3. An update is not permission to execute. The Owner must explicitly request continuation in a fresh chat, even for the same work. Restore objective tracking and have the Orchestrator record the differences and reconcile effective instructions, effects, evidence, remaining budget and approvals before adopting the verified revision for the same scope. Do not act on stale evidence or within revoked scope. A pause, material conflict or changed behavior requires an explicit applicable Owner decision before action. Do not seek routine reapproval when the existing authorization still applies.
 
 ## Procedure
 
@@ -36,7 +44,7 @@ The Owner decides scope, trade-offs outside delegated authority and permission. 
 
 ## Pitfalls
 
-Do not reopen a settled writer, model, route or budget merely because work failed. Do not allow nested delegation, automatic extra reviewers, or a paid fallback. A pause requires an explicit resume; completion and evidence do not authorize staging, commit, publication, deployment or activation.
+Do not reopen a settled writer, model, route or budget merely because work failed. Do not allow nested delegation, automatic extra reviewers, or a paid fallback. A pause requires an explicit resume. Completion, evidence and technical acceptance alone authorize no Git write, publication, deployment or activation. Apply [Git operations](../git-operations/SKILL.md) before staging or committing.
 
 ## Verification
 

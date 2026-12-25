@@ -188,6 +188,37 @@ class CoreTest(unittest.TestCase):
                 for marker in markers:
                     self.assertIn(marker, body)
 
+    def test_direct_qualified_entry_requires_local_registry(self):
+        body = text(ENTRY_PATH['development-orchestration'])
+        instructions = body.split('## Current instructions per objective', 1)[1]
+        instructions = instructions.split('### Updating guidance', 1)[0]
+        gate = (r'including a direct qualified read\. Where local supplements are required, '
+                r'verify that the required local adapter was loaded at startup and '
+                r'consult its private supplement registry\..*'
+                r'stop the affected step if the registry or applicable mapping is missing or ambiguous')
+        self.assertRegex(instructions, gate)
+        generic_lookup = instructions.replace('consult its private supplement registry', 'check local requirements')
+        self.assertNotRegex(generic_lookup, gate)
+
+    def test_guidance_update_does_not_authorize_continuation(self):
+        body = text(ENTRY_PATH['development-orchestration'])
+        _, heading, rest = body.partition('### Updating guidance\n')
+        self.assertTrue(heading, 'the core needs an explicit guidance update gate')
+        update = rest.split('\n## ', 1)[0]
+        self.assertRegex(update, r'(?s)Only the Owner may request.*Close the prior assignment.*'
+                                r'clean index and worktree.*fast-forward only.*verify.*'
+                                r'An update is not permission to execute.*'
+                                r'Owner must explicitly request continuation in a fresh chat.*'
+                                r'reconcile.*stale evidence.*revoked scope')
+
+    def test_acceptance_does_not_extend_a_standing_git_grant(self):
+        body = text(ENTRY_PATH['git-operations'])
+        procedure = body.split('## Procedure', 1)[1].split('## Pitfalls', 1)[0]
+        self.assertRegex(procedure, r'(?s)Default to deny.*existing explicit Owner standing grant.*'
+                                   r'technical acceptance.*exact reviewed path/hunk manifest.*'
+                                   r'disjoint changes.*Acceptance alone grants nothing.*'
+                                   r'does not cover.*isolated index.*require specific authorization')
+
     def test_portable_content_does_not_publish_local_data(self):
         for path in sorted(CORE_PATHS | DOCS):
             if not (ROOT / path).is_file():

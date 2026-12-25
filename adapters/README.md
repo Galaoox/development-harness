@@ -1,6 +1,6 @@
 # Adapters
 
-These English Markdown contracts describe how a host can serve the [shared workflow](../docs/architecture.md) without redefining roles, verdicts, or authorization. Selection is explicit per objective. The links are navigation only: they do not trigger reads, discovery, or activation. Keep adapters outside discovery.
+These English Markdown contracts describe how a host can serve the [shared workflow](../docs/architecture.md) without redefining roles, verdicts, or authorization. Selection is explicit per objective. The links are navigation only: they do not trigger reads, discovery, or activation. Keep these documentation contracts outside discovery. They do not replace an applicable required local adapter or supplement, or authorize edits to either.
 
 | Contract | Responsibility |
 | --- | --- |

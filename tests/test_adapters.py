@@ -33,10 +33,12 @@ REQUIRED_LINKS = {
     'grok-cli': {ASSIGNMENT, CORRECTIONS, 'skills/functional-testing/references/execution.md'},
     'obsidian': {f'{TRACKING}/SKILL.md', f'{TRACKING}/references/handoff-and-evidence.md'},
 }
+HERMES_REGISTRY = 'private supplement registry in the required automatically loaded local adapter'
 GUARDS = {
     'hermes': {'Preflight': ('trusted project > local profile > `skills.create_dir` > `skills.external_dirs`',),
-               'Execution procedure': ('skills.auto_load',),
-               'Failure and recovery': ('same-name', 'reparse point')},
+               'Execution procedure': ('skills.auto_load', 'even a direct qualified read', HERMES_REGISTRY),
+               'Failure and recovery': ('same-name', 'reparse point',
+                                        'registry or applicable mapping is missing or ambiguous')},
     'oh-my-pi': {'Execution procedure': ('--service-tier none',),
                  'Evidence': ('serviceTier', 'agent_end', 'stopReason')},
     'codex': {'Preflight': ('ephemeral', 'packet-only', 'read-only', 'untracked'),
@@ -173,6 +175,15 @@ class AdapterTest(unittest.TestCase):
         mutated = body.replace('--service-tier none', '--service-tier auto')
         with self.assertRaisesRegex(AssertionError, 'missing --service-tier none guard'):
             self.check_guards('oh-my-pi', self.sections(mutated))
+
+    def test_generic_local_lookup_does_not_satisfy_hermes_registry_requirement(self):
+        body = self.readme('adapters/hermes/README.md')
+        sections = self.sections(body)
+        self.check_guards('hermes', sections)
+        sections['Execution procedure'] = sections['Execution procedure'].replace(
+            HERMES_REGISTRY, 'local requirements')
+        with self.assertRaisesRegex(AssertionError, 'missing private supplement registry'):
+            self.check_guards('hermes', sections)
 
     def test_broken_shared_link_is_detected_in_memory(self):
         relative = 'adapters/hermes/README.md'

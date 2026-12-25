@@ -6,7 +6,7 @@ Carry forward one durable, private current record per plan and its separate hist
 
 ## Preflight
 
-Confirm the effective vault and exact plan record against the approved binding, not just the requested name or a note title. Verify the current record, its previous state and the approved objective's full revision against plan decisions, checkout, writer and active processes, and actual evidence. Restore what is known before asking only about a remaining blocker. Use [objective tracking](../../skills/objective-tracking/SKILL.md) for the current-state contract; do not reconstruct current state from chronology alone or create a duplicate note when identity is uncertain.
+Confirm the effective vault and exact plan record against the approved binding, not just the requested name or a note title. Verify the current record and its previous state against the approved objective, guidance pin, checkout, writer and active processes, and actual evidence. Restore what is known before asking only about a remaining blocker. Use [objective tracking](../../skills/objective-tracking/SKILL.md) for the current-state contract; do not reconstruct current state from chronology alone or create a duplicate note when identity is uncertain.
 
 ## Execution procedure
 
@@ -14,7 +14,7 @@ Maintain these seven current fields in Spanish in the actual owner-facing record
 
 | Field | Current record content |
 | --- | --- |
-| Objective | ID, approved full revision, consumer, result and exclusions. |
+| Objective | Objective ID and approved scope revision, project ID if applicable, consumer, result and exclusions; separately, the assignment's approved guidance source and full revision. |
 | Status | Current state, verdict if known, last verified milestone and blocker. |
 | Writer | Responsible writer, applicable model, effort, tier, session and process control. |
 | Permissions | Authorized roots, effects, test scope, notices and delivery limits; separate publication permission. |
@@ -22,7 +22,7 @@ Maintain these seven current fields in Spanish in the actual owner-facing record
 | Exact candidate and evidence | Checkout, full verified candidate ID, criteria, durable artifact links and independent observations. |
 | Next safe action and budget | One authorized action or precise stop, with remaining time and retries. |
 
-Have one authorized writer check previous persisted state immediately before a targeted update. Preserve unrelated vault content and separate chronology and superseded decisions from the current fields. Append a distinct history event only for the authorized change; reread the saved record and reconcile it with the intended update and primary evidence. For handoffs and resumption, use the same pinned revision for references and restore current state before asking questions or authorizing new effects. Do not appoint nested workers or implicit reviewers.
+Have one authorized writer check previous persisted state immediately before a targeted update. Preserve unrelated vault content and separate chronology and superseded decisions from the current fields. Append a distinct history event only for the authorized change; reread the saved record and reconcile it with the intended update and primary evidence. For handoffs and resumption, use the same pinned guidance for references and restore current state before asking questions or authorizing new effects. An update does not authorize continuation; use the [update and continuation gate](../../skills/development-orchestration/SKILL.md#updating-guidance). Do not appoint nested workers or implicit reviewers.
 
 ## Evidence
 
