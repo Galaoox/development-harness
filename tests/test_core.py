@@ -38,7 +38,8 @@ EXTRAS = {
 SHARED = set('omp_result.py review_outcomes.py test_harness.py test_outcomes.py '
              'verify_candidate.py verify_evidence.py'.split())
 DOCS = {'README.md', 'CHANGELOG.md', 'skills/README.md', 'scripts/harness/README.md',
-        'docs/architecture.md', 'docs/configuration.md', 'docs/installation.md', 'docs/migration.md'}
+        'docs/architecture.md', 'docs/configuration.md', 'docs/installation.md', 'docs/migration.md',
+        'docs/objective-bindings.md'}
 REACHABLE_DOCS = DOCS - {'CHANGELOG.md'} | {'adapters/README.md', 'specializations/README.md'}
 ENTRY_PATH = {name: f'skills/{name}/SKILL.md' for name in ENTRIES}
 RESOURCE_PATHS = {
@@ -99,7 +100,7 @@ class CoreTest(unittest.TestCase):
     def test_exact_inventory_and_script_placement(self):
         expected = CORE_PATHS | {
             'skills/README.md', 'scripts/harness/README.md', 'tests/test_core.py', 'tests/test_adapters.py',
-            'tests/runtime/isolation.py', 'tests/runtime/test_discovery.py',
+            'tests/test_objective_bindings.py', 'tests/runtime/isolation.py', 'tests/runtime/test_discovery.py',
             'tests/runtime/test_revisions.py', 'tests/runtime/test_router.py',
         }
         actual = {p.relative_to(ROOT).as_posix() for directory in ('skills', 'scripts/harness', 'tests')
