@@ -12,7 +12,7 @@
 
 ## Snapshot format
 
-Supply a `Snapshot` with the exact manifest bytes, exact routing map bytes, and a dictionary of relative paths to immutable `bytes`. The library takes its own read-only file map, not copies of the file bytes. It validates the entire snapshot at use, including files outside a role's assignment, and returns the verified in-memory bytes, not paths to reopen.
+Supply a `Snapshot` with the exact manifest bytes, exact routing map bytes, and a dictionary of relative paths to immutable `bytes`. The library takes its own read-only file map, not copies of the file bytes. It validates the entire snapshot at enrollment, resume, and role admission, including files outside a role's assignment. Role reads return verified in-memory bytes, not paths to reopen. Routing reuses the verification from resume as described below.
 
 The version 1 manifest is UTF-8 JSON with exactly these top-level keys:
 
@@ -54,6 +54,34 @@ def resume(path, identity, registry, expected_anchor, binding, pinned_snapshot,
 `resume` is also the first start and the way to rebind execution to a new session or turn, never to a different release. It does not enroll a missing objective. It issues a fresh generation even for identical session and turn UUIDs. Call `suspend` before compaction or interruption, then resume explicitly. `close_objective` permanently tombstones the pin and its request ID. `close()` only closes the coordinator.
 
 The trusted coordinator alone assigns paths to Developer or Verifier. Every grant-backed read, handoff and result checks the entire expected assignment (store, scope, objective, revision, execution generation, session, turn and role), the active grant, current approval, and the supplied bytes. A session or task hint is never an identity. Do not hand an assignee the coordinator API or full snapshot. An opaque grant is not transferable between assignments and is not for serialization or logging. Result admission consumes its grant under the same lock as approval updates; a result admitted first is not undone by a later revocation. A denial does not return a packet or accepted result. The library neither executes nor authorizes subsequent host actions, and it does not persist result payloads, prompts, project paths, tokens or secrets.
+
+## Offline pinned router integration
+
+[`RouterBridge`](../scripts/router_bridge.py) adapts the existing coordinator to a compatible router's optional `register(ctx, resolver=...)` entry point. It is not a host adapter or a second approval store. The bridge accepts only the exact 11 approved `(path, title)` pairs encoded in `APPROVED_ROUTING`, as canonical UTF-8 JSON (sorted keys, compact separators, no trailing newline; `null` is the whole file). Those bytes must already be in the independently approved snapshot. A route reading a heading includes the exact heading and its section. Handoff reads the adapter README as advisory documentation, never as a native `skill_view` source. No profile allowlist, local substitute or unpinned manual lookup is used in bound mode.
+
+For a trusted owner driving the offline hooks:
+
+1. Supply the existing coordinator and a function returning the current independent anchor (or `None` when unavailable). Install authority changes through `Coordinator.update_authority` as usual. Resume the pinned objective, then call `bridge.bind(execution, snapshot, session_id=..., turn_id=...)` with the same `Snapshot` object **before** restoring or building prompt context. The owner explicitly associates the exact external IDs with the execution UUIDs; neither chat text nor routing hints establish that association. A binding failure must stop that host flow outside the router's advisory hooks.
+2. Retain and pass the *original* opaque `routing_ticket` to `pre_llm_call`, `pre_api_request` and `post_tool_call`. Do not acquire another execution's ticket for a pending callback or put tickets in history, tool arguments, logs or persistent state. To observe a successful native read, the trusted loader must attest its original pinned source and exact tool call ID with `bridge.attest_read(...)`, then pass that proof as `read_provenance`. Never build this proof from a tool's reported name, path or text. Neither the bridge nor `skill_view` observation provides a loader or permission to read a file.
+3. Call `suspend` **before** compaction or interruption. After explicit resume, bind a new ticket even if the external IDs and release bytes are unchanged. An obsolete callback must keep its obsolete ticket and be denied. The router does not reuse history or classifier hints between executions in bound mode. Hook denial means no router guidance or observation; it does not stop a host from assembling or submitting its own prompt or from running a tool. The host must enforce any such denial itself.
+
+The coordinator keeps a reference to the exact immutable `Snapshot` fully verified at `resume`, without copying file bytes. Routing admission rejects a different object even if its bytes are identical. It checks the current anchor, approval, execution generation and deadline without hashing the snapshot again. The coordinator releases its reference when the generation is replaced or invalidated, or the coordinator closes. Outstanding tickets and read proofs can keep the snapshot in memory longer; discard them once callbacks have drained.
+
+Routing checks use the same coordinator lock as suspend and revocation. The router stages ledger writes in a transaction, checks the original execution, current approval, and deadline under admission, and releases the coordinator lock before SQLite commits. Denied writes roll back. The 250 ms observation deadline applies to authorization, not callback return or durability. An authorized record can commit after the deadline or suspension, but it remains historical evidence for the original generation only, not a grant.
+
+A committed claim does not authorize classifier dispatch, and a recorded offer does not authorize delivery. Both decisions use a fresh admission after the corresponding commit, with a nonwaiting activation check and a deadline check. The decision inside admission is the ordering point relative to suspension and revocation. Suspension or revocation before dispatch admission prevents the call; after admission it cannot retract the authorized dispatch, even if transport has not started yet. Transport and content matching run outside the coordinator lock. A separate delivery admission suppresses any result that has since become stale. A reservation can remain without a result if it outlives its execution.
+
+The host must recheck current authorization immediately before using returned guidance. Neither SQLite ledger participates in the other's transactions. Tickets and read proofs are process-local and are not available through native production callbacks in this increment.
+
+Selection and rollback go through the trusted registry: selecting A again affects new enrollments, not existing B pins. To return to default router mode in an offline fixture, suspend bound work, turn routing off and drain its callbacks, then register without the resolver. Keep the ledger and local allowlist intact and require separate opt-in. This does not authorize a live switch; see the [migration gate](migration.md#router-plugin-switch-gate).
+
+Run the cross-checkout check explicitly with a compatible router checkout, using an existing scratch directory outside both checkouts for temporary data:
+
+```text
+python -I -B -X utf8 tests/runtime/router_integration.py PATH_TO_ROUTER_CHECKOUT
+```
+
+The check uses the real hooks and coordinator, a fake classifier and a synthetic profile. Standalone harness discovery does not require a router checkout. Neither check proves native host ticket plumbing, pre-prompt enforcement, tool-loader provenance, or runtime parity.
 
 ## Recovery and limits
 

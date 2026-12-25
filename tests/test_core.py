@@ -102,6 +102,7 @@ class CoreTest(unittest.TestCase):
             'skills/README.md', 'scripts/harness/README.md', 'tests/test_core.py', 'tests/test_adapters.py',
             'tests/test_objective_bindings.py', 'tests/runtime/isolation.py', 'tests/runtime/test_discovery.py',
             'tests/runtime/test_revisions.py', 'tests/runtime/test_router.py',
+            'tests/test_router_bridge.py', 'tests/runtime/router_integration.py',
         }
         actual = {p.relative_to(ROOT).as_posix() for directory in ('skills', 'scripts/harness', 'tests')
                   for p in (ROOT / directory).rglob('*') if p.is_file()}

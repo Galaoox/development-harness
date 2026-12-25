@@ -6,7 +6,7 @@ This repository defines a portable way to scope, deliver, and verify development
 - [Configuration](docs/configuration.md): discovery, naming, and local policy.
 - [Installation](docs/installation.md): inspection without activation.
 - [Migration](docs/migration.md): what to carry forward and what must pass before a switch.
-- [Offline objective bindings](docs/objective-bindings.md): durable release pins and scoped role assignments.
+- [Offline objective bindings](docs/objective-bindings.md): durable release pins, scoped role assignments, and an offline pinned router bridge.
 - [Offline runtime compatibility lab](docs/runtime-compatibility.md): isolated discovery, router reader, and revision model checks.
 
-Included: [core skills](skills/README.md), [harness checks](scripts/harness/README.md), the estimated-effort CSV validator with synthetic examples, and five [opt-in host adapter contracts](adapters/README.md). The adapters are documentation only; selecting one requires an explicit decision per objective. Pending: [specializations](specializations/README.md), router remapping and host integration tests. Offline checks do not establish runtime parity. See the [changelog](CHANGELOG.md) for unreleased changes.
+Included: [core skills](skills/README.md), [harness checks](scripts/harness/README.md), the estimated-effort CSV validator with synthetic examples, and five [opt-in host adapter contracts](adapters/README.md). The adapters are documentation only; selecting one requires an explicit decision per objective. Pending: [specializations](specializations/README.md), live router switching and host verification. Offline checks do not establish runtime parity. See the [changelog](CHANGELOG.md) for unreleased changes.

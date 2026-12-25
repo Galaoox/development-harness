@@ -13,6 +13,7 @@ import re
 import sqlite3
 from stat import S_ISREG
 from threading import Lock
+from time import monotonic
 from types import MappingProxyType
 from uuid import UUID, uuid4
 
@@ -127,6 +128,7 @@ class AcceptedResult:
 @dataclass(slots=True)
 class _Active:
     execution: Execution
+    snapshot: Snapshot = field(repr=False)
     grants: dict[Grant, tuple[Role, tuple[str, ...]]] = field(default_factory=dict)
 
 
@@ -432,15 +434,29 @@ class Coordinator:
             self._shutdown()
 
     @contextmanager
-    def _operation(self):
+    def _serialized(self, deadline=None):
         self._require_process()
-        with self._lock:
+        timeout = -1 if deadline is None else max(0, deadline - monotonic())
+        if not self._lock.acquire(timeout=timeout):
+            raise BindingError('admission deadline elapsed')
+        try:
             if self._db is None:
                 raise BindingError('coordinator is closed')
             try:
                 if not samestat(self._stat, self._path.stat()):
                     self._shutdown()
                     raise BindingError('store file was replaced')
+            except (OSError, sqlite3.Error):
+                self._shutdown()
+                raise BindingError('store unavailable or corrupt') from None
+            yield
+        finally:
+            self._lock.release()
+
+    @contextmanager
+    def _operation(self):
+        with self._serialized():
+            try:
                 yield
             except (OSError, sqlite3.Error):
                 self._shutdown()
@@ -469,9 +485,12 @@ class Coordinator:
                     del self._active[objective]
             self._authority = proposed
 
-    def _snapshot(self, revision, snapshot):
+    def _require_approved(self, revision):
         if not self._authority.approves(revision):
             raise BindingError('pinned revision is not currently approved')
+
+    def _snapshot(self, revision, snapshot):
+        self._require_approved(revision)
         _verify(snapshot, self._identity.scope.repository, revision)
 
     def enroll(self, request: Enrollment, snapshot: Snapshot, anchor: Anchor) -> Binding:
@@ -528,7 +547,7 @@ class Coordinator:
                 raise BindingError('invalid session or turn identity')
             self._snapshot(binding.revision, snapshot)
             execution = Execution(binding, uuid4(), session, turn)
-            self._active[binding.objective] = _Active(execution)
+            self._active[binding.objective] = _Active(execution, snapshot)
             return execution
 
     def _execution(self, execution):
@@ -540,6 +559,21 @@ class Coordinator:
         if active is None or active.execution != execution:
             raise BindingError('execution is not current')
         return active
+
+    @contextmanager
+    def routing_admission(self, execution: Execution, snapshot: Snapshot, anchor: Anchor, *, deadline=None):
+        """Fence routing against the exact immutable snapshot verified at resume."""
+        with self._serialized(deadline):
+            if deadline is not None and monotonic() >= deadline:
+                raise BindingError('admission deadline elapsed')
+            self._expect(anchor)
+            active = self._execution(execution)
+            self._require_approved(active.execution.binding.revision)
+            if snapshot is not active.snapshot:
+                raise BindingError('routing requires the snapshot instance verified at resume')
+            if deadline is not None and monotonic() >= deadline:
+                raise BindingError('admission deadline elapsed')
+            yield
 
     def suspend(self, execution: Execution, anchor: Anchor):
         """Invalidate a generation before compaction or interruption."""
