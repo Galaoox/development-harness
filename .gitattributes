@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# Binary archives must not be normalized or text-merged.
+*.7z binary !eol
+*.bz2 binary !eol
+*.gz binary !eol
+*.rar binary !eol
+*.tar binary !eol
+*.tbz2 binary !eol
+*.tgz binary !eol
+*.txz binary !eol
+*.tzst binary !eol
+*.xz binary !eol
+*.zip binary !eol
+*.zst binary !eol
