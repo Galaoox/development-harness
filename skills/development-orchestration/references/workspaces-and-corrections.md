@@ -1,0 +1,8 @@
+# Workspaces and corrections
+
+Read before allocating any writable workspace and before resuming, correcting or handing off a candidate.
+
+- Record the exact root, worktree, branch, source revision, index status and dirty/untracked paths. Keep byte identities and required protections for work the objective does not own. Confirm writable roots and reference-only sources separately. Do not overwrite changes whose writer or scope is unclear. Use an isolated workspace only when authorized and prove it contains the expected input before comparing output.
+- Start a fresh writer session for a new objective. Reuse the original writer for a bounded correction only if the effective inputs, approvals, route, tools and remaining budget still match. Send the failed consumer case and evidence, allowed paths and stop limits, not unrelated private context. If control changes, stop the previous writer and descendants before handover and reconcile their last results to the actual checkout and new candidate. No two active writers own the same scope.
+- A paused objective needs explicit resume. After interruption, check active processes, command receipts and end state before any action. Do not repeat an uncertain write; determine whether the original effect occurred. If behavior or files drifted, inspect overlapping work and reconcile per path before resuming. If ownership cannot be verified, stop.
+- A handoff carries independently pinned candidate identity and the criteria and observations it covers. Retest the receiving checkout after transfer against those criteria; stale or missing proof cannot be repaired by repeating commands blindly. Record stop or rollback consequences and release workspace ownership only once the process and final state are known.

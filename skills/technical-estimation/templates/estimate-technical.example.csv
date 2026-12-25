@@ -1,0 +1,4 @@
+﻿"Titulo";"Descripcion";"Estimacion"
+"Reject an empty checklist title";"Validate a trimmed title at checklist creation; verify whitespace-only input is rejected without persisting a checklist and a nonempty title still creates one.";"4.00"
+"Show the title error on the creation form";"Display the API rejection next to the title field; verify the form preserves the other entered fields and clears the error on successful resubmission.";"2.00"
+"Uncertainty reserve";"Reserve 25 percent of base effort for adapting synthetic fixtures if validation rules are shared by another checklist creation entry; exclude changes to other forms.";"1.50"

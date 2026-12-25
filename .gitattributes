@@ -13,3 +13,13 @@
 *.xz binary !eol
 *.zip binary !eol
 *.zst binary !eol
+
+# Preserve the exact bytes of the frozen Python scripts.
+/scripts/harness/omp_result.py -text !eol
+/scripts/harness/review_outcomes.py -text !eol
+/scripts/harness/test_harness.py -text !eol
+/scripts/harness/test_outcomes.py -text !eol
+/scripts/harness/verify_candidate.py -text !eol
+/scripts/harness/verify_evidence.py -text !eol
+/skills/technical-estimation/scripts/test_validate_estimates.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/skills/technical-estimation/scripts/validate_estimates.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

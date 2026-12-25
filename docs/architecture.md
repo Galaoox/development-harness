@@ -17,4 +17,8 @@ When independent verification is mandatory, someone other than the Developer mus
 
 `NOT RUN` describes a check that did not execute; it is not a verdict. Record why it did not run. A required check that cannot run blocks acceptance when no authorized equivalent is available.
 
+A proven failure on the reviewed candidate takes priority over evidence gaps. A passing verdict requires evidence for every mandatory criterion on that exact candidate; test exits and identity checks alone do not establish acceptance.
+
+The [core skills](../skills/README.md) define the workflow and the [offline checks](../scripts/harness/README.md) support verification. They do not select a provider, prescribe a second agent, or grant access or execution rights. Use English internally and Spanish for user-facing decisions, tracking and reports unless another language is requested. Preserve machine-facing literals.
+
 Approval and acceptance are not publication. Staging, committing, publishing, deploying, or enabling anything requires its own authorization. Keep permissions, credentials, session state, and private evidence local. See [configuration](configuration.md) for discovery boundaries and [migration](migration.md) for the switch gate.

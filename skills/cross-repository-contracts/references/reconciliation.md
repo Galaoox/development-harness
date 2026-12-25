@@ -1,0 +1,8 @@
+# Reconciliation across ownership boundaries
+
+Read when a contract changes data completeness, version compatibility, deletion, or background work.
+
+1. Pin publisher and reader versions for every participating repository. Run legacy-to-legacy as the baseline, then evaluate intended mixed pairs and new-to-new separately. Trace the missing-field path and effective default for each consumer; check persisted outputs rather than assuming the same fallback. Verify both schema compatibility and semantic meaning.
+2. Reconcile input, accepted, rejected, updated and removed business keys per authorized partition. Distinguish partial data, a full authoritative snapshot and an explicit empty snapshot. Unknown, omitted or incomplete input must not silently mean delete. For deletion, require positive evidence of completeness, correct ownership and partition, and approved effects. Test the same shape with incomplete input and prove out-of-scope keys survive.
+3. Replay one identity, send duplicate or reordered events, hold a prior result and let it arrive after the newer result. Verify expected idempotency, stale-result handling and outputs after recovery. Resolve uncertain state before retry, and separate transaction boundaries and notifications.
+4. Make the compatibility and rollback order explicit: readers that accept both formats before writers emit a new one, explicit treatment of already-written values and drained work, and validation after each transition. If the reverse direction is not compatible, document the exact stop and rollback prerequisite. Approval to analyze or implement does not authorize rollout.

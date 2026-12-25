@@ -1,0 +1,7 @@
+# Authoritative rule and historical state
+
+Read when a requirement conflicts with code, when a decision is time-sensitive, or before querying supporting data.
+
+1. Find the authoritative owner, decision source/version, effective date, and exact subject of the rule: record, group, account, period or another business grain. Trace rule order, overrides and conflict handling at actual input and output boundaries. Record what the requirement says, what the running implementation selects and what the requester wants as separate statements.
+2. For a historical result, identify which event clock drives the rule and the evaluation time zone, cutoff and precision. Reconstruct from the applicable rule, config and input snapshot as of that time. Distinguish effective time, ingestion time and processing time. Use comparable historical evidence if available; if only today's state is known, describe the missing evidence instead of inventing prior values.
+3. Query only authorized read-only sources with bounded keys, partitions and time ranges and explicit columns/units. Use parameterized predicates and inspection of the actual joins/grouping; compare raw rows and distinct intended keys to detect duplication. Avoid reads with operational side effects and do not print real rows or unrestricted values in an example. Capture the query shape and version, sample criteria and counts so the diagnostic can be repeated without carrying private data.

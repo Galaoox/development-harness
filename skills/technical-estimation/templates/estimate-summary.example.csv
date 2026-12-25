@@ -1,0 +1,4 @@
+﻿"Titulo";"Descripcion";"Estimacion"
+"Reject an empty checklist title";"Prevent blank titles without saving a record; see estimate-technical.example.csv.";"4.00"
+"Show the title error on the creation form";"Keep form data and explain how to correct the title; see estimate-technical.example.csv.";"2.00"
+"Uncertainty reserve";"Allow for shared validation fixture updates; see estimate-technical.example.csv.";"1.50"
