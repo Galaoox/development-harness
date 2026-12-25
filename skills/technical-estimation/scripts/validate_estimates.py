@@ -17,6 +17,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 HEADERS = ("Titulo", "Descripcion", "Estimacion")
+DEFAULT_RESERVE_TITLE = "Uncertainty reserve"
 NUMBER = re.compile(r"[0-9]+(?:[.,][0-9]+)?\Z")
 TOTAL_TITLES = {
     "total", "subtotal", "grand total", "total estimate", "total estimado",
@@ -99,7 +100,7 @@ def read_estimate(path: Path, errors: list[str]) -> list[dict]:
 
 
 def validate_pair(detailed: Path | str, summary: Path | str, *,
-                  reserve_title: str | None = "Uncertainty reserve",
+                  reserve_title: str | None = DEFAULT_RESERVE_TITLE,
                   fixed_reserve: str | Decimal | None = None,
                   reserve_percent: str | Decimal | None = None,
                   expected_total: str | Decimal | None = None,
@@ -131,10 +132,15 @@ def validate_pair(detailed: Path | str, summary: Path | str, *,
         if detailed.name not in row["Descripcion"]:
             errors.append(f"Short task {position}: missing detailed CSV filename reference")
 
-    reserve_rows = [row for row in source if row["Titulo"] == reserve_title]
     base_rows = source
     reserve_amount = Decimal("0")
-    if reserve_title is not None:
+    if reserve_title is None:
+        conventional_title = DEFAULT_RESERVE_TITLE.casefold()
+        for path, rows in ((detailed, source), (summary, brief)):
+            if any(row["Titulo"].strip().casefold() == conventional_title for row in rows):
+                errors.append(f"{path}: {DEFAULT_RESERVE_TITLE} is not allowed in no-reserve mode")
+    else:
+        reserve_rows = [row for row in source if row["Titulo"] == reserve_title]
         if len(reserve_rows) != 1:
             errors.append("Exactly one task must match the literal reserve title")
         else:
@@ -188,7 +194,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("detailed_csv", type=Path)
     parser.add_argument("short_csv", type=Path)
     reserve = parser.add_mutually_exclusive_group()
-    reserve.add_argument("--reserve-title", default="Uncertainty reserve")
+    reserve.add_argument("--reserve-title", default=DEFAULT_RESERVE_TITLE)
     reserve.add_argument("--no-reserve", action="store_true")
     rule = parser.add_mutually_exclusive_group()
     rule.add_argument("--fixed-reserve")

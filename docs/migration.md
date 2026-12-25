@@ -57,3 +57,5 @@ Stable source aliases refer to the approved extraction snapshot, not host paths.
 - **General gates in core, backend deferred**: S01-04, S01-08, S01-09, S04-03, S05-04.
 - **Platform checks deferred**: S06-05, S06-07, S06-08, S14-02.
 - **Replaced with synthetic pair**: S12-10, S12-11.
+
+The frozen classification records the extraction snapshot. Since that snapshot, the portable [estimate validator](../skills/technical-estimation/scripts/validate_estimates.py) and its [offline tests](../skills/technical-estimation/scripts/test_validate_estimates.py) have evolved: no-reserve mode rejects the conventional `Uncertainty reserve` title in either CSV instead of treating it as base effort.

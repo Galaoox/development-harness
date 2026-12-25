@@ -10,6 +10,6 @@ Start with one synthetic example: the input, which decision should be made, and 
 
 Use a decision table with evaluation order, predicate and units, true/false/unknown outcomes, competing keys or ties, and linked source anchor. Show primary, alternate and rejected routes to the real consumer in a diagram, including decisive boundaries, persistence and retries where applicable. Document input categories excluded by design and what happens to ambiguous or missing values.
 
-## Verification and open decisions
+## Verification and limitations
 
-Link observed distinguishing cases with expected and actual results, authoritative anchors and any integration evidence. Explain known limitations and dependencies. Name open decisions and owners, the smallest check that will resolve them, and publication status.
+Explain known limitations and dependencies. Link distinguishing cases and authoritative anchors where the reader’s format allows. Keep expected and actual results, integration evidence, and open decisions in the [review record](../references/review-checklist.md) even if the visible document has no verification section.

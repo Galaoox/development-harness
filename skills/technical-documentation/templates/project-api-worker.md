@@ -12,4 +12,4 @@ Describe the effective input and validation, accepted contract and response, dur
 
 ## Failure, retry and evidence
 
-Trace invalid requests, failed dispatch, partial processing and retries using the same identity. Record what did not happen as well as visible effects that did; include any restrictions on cancellation or rollback. Link evidence to source anchors and cases; mark unverified behavior and decisions. End with reviewer and publication status.
+Trace invalid requests, failed dispatch, partial processing and retries using the same identity. Record what did not happen as well as visible effects that did; include any restrictions on cancellation or rollback. State material limitations; do not describe unverified behavior as fact. Link evidence to source anchors and cases where the reader’s format allows. Keep findings, unverified paths, open decisions, and reviewer and publication status in the [review record](../references/review-checklist.md) even if the visible document omits them.

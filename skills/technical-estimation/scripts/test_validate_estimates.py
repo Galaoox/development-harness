@@ -78,10 +78,80 @@ class EstimateValidationTests(unittest.TestCase):
         self.rows.pop()
         self.brief.pop()
         self.write_pair()
-        self.assertEqual("PASS", validate_pair(self.detailed, self.summary, reserve_title=None)["status"])
+        result = validate_pair(self.detailed, self.summary, reserve_title=None)
+        self.assertEqual("PASS", result["status"])
+        self.assertEqual("2.0", result["base_hours"])
+        self.assertEqual("2.0", result["total_hours"])
+        self.assertEqual("0", result["reserve_hours"])
+
+    def test_no_reserve_rejects_supplied_sample_api(self):
+        templates = Path(__file__).resolve().parents[1] / "templates"
+        result = validate_pair(templates / "estimate-technical.example.csv",
+                               templates / "estimate-summary.example.csv", reserve_title=None)
+        self.assertEqual("FAIL", result["status"], result)
+        self.assertTrue(any("no-reserve mode" in error for error in result["errors"]), result)
+
+    def test_no_reserve_rejects_supplied_sample_cli(self):
+        script = Path(__file__).resolve().with_name("validate_estimates.py")
+        templates = script.parents[1] / "templates"
+        run = subprocess.run([sys.executable, str(script),
+                              str(templates / "estimate-technical.example.csv"),
+                              str(templates / "estimate-summary.example.csv"), "--no-reserve"],
+                             capture_output=True, text=True, encoding="utf-8", check=False)
+        self.assertEqual(1, run.returncode, run.stdout or run.stderr)
+        result = json.loads(run.stdout)
+        self.assertEqual("FAIL", result["status"], result)
+        self.assertTrue(any("no-reserve mode" in error for error in result["errors"]), result)
+
+    def test_no_reserve_rejects_conventional_title_before_final_row(self):
+        reserve = self.rows.pop()
+        short_reserve = self.brief.pop()
+        for position, title in ((0, "Uncertainty reserve"), (1, "  uNCERTAINTY rESERVE  ")):
+            with self.subTest(position=position, title=title):
+                reserve[0] = short_reserve[0] = title
+                self.write(self.detailed, self.rows[:position] + [reserve] + self.rows[position:])
+                self.write(self.summary, self.brief[:position] + [short_reserve] + self.brief[position:])
+                self.assert_fails("no-reserve mode", reserve_title=None)
+
+    def test_no_reserve_identifies_reserve_in_either_csv_even_if_unpaired(self):
+        for path, rows, other, other_rows in (
+            (self.detailed, self.rows, self.summary, self.brief),
+            (self.summary, self.brief, self.detailed, self.rows),
+        ):
+            with self.subTest(path=path.name):
+                self.write(path, rows)
+                self.write(other, other_rows[:-1])
+                result = validate_pair(self.detailed, self.summary, reserve_title=None)
+                self.assertEqual("FAIL", result["status"], result)
+                self.assertTrue(any(error.startswith(f"{path}:") and "no-reserve mode" in error
+                                    for error in result["errors"]), result)
+
+    def test_no_reserve_does_not_infer_reserve_from_similar_or_custom_titles(self):
+        for detail, short, title in zip(self.rows, self.brief, (
+            "Review uncertainty reserve usage", "Uncertainty  reserve", "Contingency buffer",
+        )):
+            detail[0] = short[0] = title
+        self.write_pair()
+        result = validate_pair(self.detailed, self.summary, reserve_title=None)
+        self.assertEqual("PASS", result["status"], result)
+        self.assertEqual("2.4", result["base_hours"])
+        self.assertEqual("0", result["reserve_hours"])
+
+    def test_custom_reserve_title_remains_literal(self):
+        title = "  Contingency Buffer  "
+        self.rows[0][0] = self.brief[0][0] = "Uncertainty reserve"
+        self.rows[-1][0] = self.brief[-1][0] = title
+        self.write_pair()
+        result = validate_pair(self.detailed, self.summary, reserve_title=title)
+        self.assertEqual("PASS", result["status"], result)
+        self.assertEqual("2.0", result["base_hours"])
+        self.assertEqual("0.4", result["reserve_hours"])
+        for other in (title.strip(), title.casefold()):
+            with self.subTest(title=other):
+                self.assert_fails("literal reserve title", reserve_title=other)
 
     def test_no_reserve_cannot_accept_a_reserve_rule(self):
-        self.assert_fails("no-reserve mode", reserve_title=None, fixed_reserve="3")
+        self.assert_fails("A reserve rule cannot be combined", reserve_title=None, fixed_reserve="3")
 
     def test_reserve_must_exist(self):
         self.assert_fails("literal reserve title", reserve_title="Different literal title")
