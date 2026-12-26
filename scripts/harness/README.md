@@ -3,9 +3,9 @@
 The verification helpers read their inputs without modifying them. They support the [evidence and verdict rules](../../docs/architecture.md) and use the standard library; candidate checks also require local Git. They do not run product tests or grant acceptance or execution rights. The offline tests, by contrast, write and clean up synthetic fixtures.
 
 - [verify_candidate.py](verify_candidate.py) captures an authorized Git baseline and compares the exact candidate before and after tests. Follow the [candidate workflow](../../skills/code-review/references/evidence-and-baselines.md).
-- [verify_evidence.py](verify_evidence.py) checks current evidence links, hashes, candidate IDs and the independently retained delivery seal. Follow the [closure workflow](../../skills/objective-tracking/references/handoff-and-evidence.md).
+- [verify_evidence.py](verify_evidence.py) checks current evidence links, hashes, candidate IDs and the independently retained delivery seal. In the [closure workflow](../../skills/objective-tracking/references/handoff-and-evidence.md), declare opaque CSVs with `--attachment CSV` or `--zip-attachment ZIP MEMBER`; undeclared CSVs remain strict matrices. Declarations are sealed with the bytes. Without roles, the seal format is unchanged.
 - [review_outcomes.py](review_outcomes.py) optionally matches reviewer-pinned cases to primary observations. It cannot prove provenance or determine product behavior.
-- [omp_result.py](omp_result.py) summarizes a finished OMP phase using local events, session and process exit; a matching candidate proof yields `REVIEW_REQUIRED`, never acceptance. It is not an installed adapter or an activation step.
+- [omp_result.py](omp_result.py) compares a finished phase's local events, matching session and real exit code. Use `--read` for required successful reads and `--tier` for the actual response tier; pass `--proof` with a fresh compared candidate verification and `--candidate` with the independently retained ID. A coherent delivery yields `REVIEW_REQUIRED`, never acceptance. It does not check billing, process ownership or actual test conclusions.
 - [test_harness.py](test_harness.py) and [test_outcomes.py](test_outcomes.py) verify synthetic cases offline. Keep all six scripts in this directory.
 
 ## Offline checks

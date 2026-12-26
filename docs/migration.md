@@ -29,7 +29,7 @@ Before any switch:
 
 ## Portable source inventory
 
-Stable source aliases refer to the approved extraction snapshot, not host paths. Each row names the source group, target skill, flow, consumers and dependencies. Each member below belongs to exactly one treatment. The private source key, originals and environment details remain outside the repository. This is a responsibility map, not proof of runtime parity. The six additional shared harness scripts retain their names under `scripts/harness/` and are preserved byte for byte; see the [script guide](../scripts/harness/README.md).
+Stable source aliases refer to the approved extraction snapshot, not host paths. Each row names the source group, target skill, flow, consumers and dependencies. Each member below belongs to exactly one treatment. The private source key, originals and environment details remain outside the repository. This is a responsibility map, not proof of runtime parity. The six shared harness scripts retain their names under `scripts/harness/`; the [script guide](../scripts/harness/README.md) describes the evolved closure and phase checks. Packages without attachment roles retain the legacy seal format; keep prior evidence and the approved baseline for rollback.
 
 | Source | Destination | Flow | Consumers | Dependencies |
 | --- | --- | --- | --- | --- |
