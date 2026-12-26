@@ -3,7 +3,7 @@ name: development-orchestration
 description: Coordinate authorized development and acceptance.
 version: 1.0.0
 author: Project contributors, Hermes Agent
-license: NOASSERTION
+license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:

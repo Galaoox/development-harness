@@ -23,8 +23,6 @@ ENTRIES = {
     'codebase-inspection': 'performance-audit',
     'git-operations': 'isolated-index',
 }
-MIT = set('objective-tracking software-engineering code-review test-driven-development '
-          'systematic-debugging technical-estimation codebase-inspection git-operations'.split())
 CREDITS = {'code-review': ('obra/superpowers', 'MorAlekss'),
            'test-driven-development': ('obra/superpowers',),
            'systematic-debugging': ('obra/superpowers',)}
@@ -37,9 +35,12 @@ EXTRAS = {
 }
 SHARED = set('omp_result.py review_outcomes.py test_harness.py test_outcomes.py '
              'verify_candidate.py verify_evidence.py'.split())
-DOCS = {'README.md', 'CHANGELOG.md', 'skills/README.md', 'scripts/harness/README.md',
-        'docs/architecture.md', 'docs/configuration.md', 'docs/installation.md', 'docs/migration.md',
-        'docs/objective-bindings.md'}
+LICENSE_DOCS = {'LICENSE', 'THIRD_PARTY_NOTICES.md'}
+DOCS = LICENSE_DOCS | {
+    'README.md', 'CHANGELOG.md', 'skills/README.md', 'scripts/harness/README.md',
+    'docs/architecture.md', 'docs/configuration.md', 'docs/installation.md', 'docs/migration.md',
+    'docs/objective-bindings.md',
+}
 REACHABLE_DOCS = DOCS - {'CHANGELOG.md'} | {'adapters/README.md', 'specializations/README.md'}
 ENTRY_PATH = {name: f'skills/{name}/SKILL.md' for name in ENTRIES}
 RESOURCE_PATHS = {
@@ -121,8 +122,7 @@ class CoreTest(unittest.TestCase):
                 self.assertEqual(name, fields['name'])
                 self.assertRegex(fields['description'], r'^[A-Z][^.!?]{1,58}\.$')
                 self.assertLessEqual(len(fields['description']), 60)
-                self.assertEqual(fields['license'], 'MIT' if name in MIT else
-                                 'LicenseRef-Internal' if name == 'functional-testing' else 'NOASSERTION')
+                self.assertEqual(fields['license'], 'MIT')
                 for author in ('Project contributors', 'Hermes Agent', *CREDITS.get(name, ())):
                     self.assertIn(author, fields['author'].split(', '))
                 related = fields['related'].split(', ')
@@ -149,8 +149,21 @@ class CoreTest(unittest.TestCase):
             targets.add(real.relative_to(ROOT).as_posix())
         return targets
 
+    def test_mit_license_and_upstream_notices(self):
+        title, copyright_line, terms = text('LICENSE').split('\n\n', 2)
+        self.assertEqual('MIT License', title)
+        self.assertEqual('Copyright (c) 2026 Development Harness contributors', copyright_line)
+        self.assertTrue(terms.startswith('Permission is hereby granted, free of charge, '))
+        self.assertIn('The above copyright notice and this permission notice shall be included in all\n', terms)
+        self.assertIn('THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,', terms)
+        notices = text('THIRD_PARTY_NOTICES.md')
+        for holder in ('2025 Nous Research', '2025 Jesse Vincent'):
+            with self.subTest(holder=holder):
+                self.assertIn(f'MIT License\n\nCopyright (c) {holder}\n\n{terms}', notices)
+
     def test_public_discovery_and_local_links(self):
         self.assertEqual(set(ENTRY_PATH.values()), self.targets('skills/README.md') & set(ENTRY_PATH.values()))
+        self.assertEqual(set(), LICENSE_DOCS - set(links('README.md')))
         markdown = {p for p in CORE_PATHS | DOCS if p.endswith('.md')}
         for path in sorted(markdown):
             with self.subTest(document=path):

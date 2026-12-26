@@ -3,7 +3,7 @@ name: functional-testing
 description: Test business actions and record their outcomes.
 version: 1.0.0
 author: Project contributors, Hermes Agent
-license: LicenseRef-Internal
+license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:

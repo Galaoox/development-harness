@@ -3,7 +3,7 @@ name: scope-validation
 description: Confirm the consumer and the minimum useful scope.
 version: 1.0.0
 author: Project contributors, Hermes Agent
-license: NOASSERTION
+license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:

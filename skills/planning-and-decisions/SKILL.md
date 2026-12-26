@@ -3,7 +3,7 @@ name: planning-and-decisions
 description: Keep one plan aligned with decisions and evidence.
 version: 1.0.0
 author: Project contributors, Hermes Agent
-license: NOASSERTION
+license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:

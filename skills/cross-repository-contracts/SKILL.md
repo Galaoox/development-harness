@@ -3,7 +3,7 @@ name: cross-repository-contracts
 description: Verify contracts that span repository boundaries.
 version: 1.0.0
 author: Project contributors, Hermes Agent
-license: NOASSERTION
+license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:

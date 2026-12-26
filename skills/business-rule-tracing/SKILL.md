@@ -3,7 +3,7 @@ name: business-rule-tracing
 description: Trace business decisions from source to consumer.
 version: 1.0.0
 author: Project contributors, Hermes Agent
-license: NOASSERTION
+license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:

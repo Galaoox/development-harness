@@ -3,7 +3,7 @@ name: technical-documentation
 description: Document verified behavior and its boundaries.
 version: 1.0.0
 author: Project contributors, Hermes Agent
-license: NOASSERTION
+license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
