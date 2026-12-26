@@ -16,7 +16,7 @@ Maintain these seven current fields in Spanish in the actual owner-facing record
 | --- | --- |
 | Objective | Objective ID and approved scope revision, project ID if applicable, consumer, result and exclusions; separately, the assignment's approved guidance source and full revision. |
 | Status | Current state, verdict if known, last verified milestone and blocker. |
-| Writer | Responsible writer, applicable model, effort, tier, session and process control. |
+| Writer | Responsible writer and process control; when applicable, record model, effort, tier and session directly or by verified reference. |
 | Permissions | Authorized roots, effects, test scope, notices and delivery limits; separate publication permission. |
 | Pending decisions | Decision owner, alternatives, needed approval and what is safe meanwhile. |
 | Exact candidate and evidence | Checkout, full verified candidate ID, criteria, durable artifact links and independent observations. |
@@ -26,7 +26,7 @@ Have one authorized writer check previous persisted state immediately before a t
 
 ## Evidence
 
-Keep the record and reviewed evidence in approved durable local locations. Check that current links resolve to the reviewed artifacts and exact candidate, and follow [handoff and evidence](../../skills/objective-tracking/references/handoff-and-evidence.md) for independent IDs and closure. Retain observations of the previous and reread persisted state without copying private vault content to the repository. The independent Verifier reports `PASS`, `FAIL` or `BLOCKED`; the Orchestrator decides. A verified record does not grant permission to notify or publish.
+Keep the mutable note and reviewed evidence in approved durable local locations. Check the current links and exact candidate; use a separate frozen closure record and independent seal as described in [handoff and evidence](../../skills/objective-tracking/references/handoff-and-evidence.md). Verify saved changes without copying private vault content to the repository. The independent Verifier reports `PASS`, `FAIL` or `BLOCKED`; the Orchestrator decides. Verification does not authorize notice or publication.
 
 ## Failure and recovery
 

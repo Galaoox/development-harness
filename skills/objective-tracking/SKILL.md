@@ -15,11 +15,11 @@ metadata:
 
 ## When to use
 
-Use before concrete work, after interruption or compaction, and when verifying a milestone, handoff, or closure. Keep one private local record per plan; this skill does not prescribe a tracking backend.
+Use before concrete work, after interruption or compaction, and at milestones, handoff and closure. Keep one mutable private local current record per actual plan; a consultation alone needs no plan or record. Closure uses a separate frozen record, and simple work still needs all applicable verification. No tracking backend is required.
 
 ## Resume before asking
 
-Read the most recent verified current record, not merely the last chronological entry. Restore the objective, approved guidance pin, exact candidate, writer and evidence; reconcile them with the actual checkout, current permissions and active processes. Keep objective and project IDs independent of both the guidance pin and the candidate. If the objective ID is unresolved, mark it provisional and reconcile it with the plan; do not derive one from a branch or methodology revision. Recover available facts before asking only for the decision, permission or missing identity that still blocks progress. Do not start a duplicate process or repeat an uncertain write. A guidance update does not resume an assignment; follow the [update and continuation gate](../development-orchestration/SKILL.md#updating-guidance).
+Restore the verified current record, not the last history entry. Reuse still-valid evidence under the same guidance pin; refresh mutable facts about checkout, permissions and processes before relying on them. Keep objective and project IDs separate from guidance and candidate; mark unresolved objective identity provisional and reconcile it with the plan, not a branch or revision. Ask only for what still blocks progress. Reconcile uncertain writes before any retry and never start a duplicate process. A guidance update does not resume work; apply the [update and continuation gate](../development-orchestration/SKILL.md#updating-guidance).
 
 ## Procedure
 
@@ -29,18 +29,18 @@ Maintain seven named current fields, with a distinct chronological history of ev
 | --- | --- |
 | Objective | Objective ID and approved scope revision, project ID if applicable, consumer, observable result and exclusions; separately, approved guidance source and revision for the assignment. |
 | Status | Current state, verdict if known, last verified milestone and blocker. |
-| Writer | Responsible writer, model, effort, tier and session if applicable; control of active processes. |
+| Writer | Responsible writer and process control; when applicable, record model, effort, tier and session directly or by verified reference. |
 | Permissions | Approved roots and effects, test scope, notices and delivery limits; separate publication gates. |
 | Pending decisions | Decision owner, alternatives, needed approval and what remains safe meanwhile. |
 | Exact candidate and evidence | Checkout, full verified candidate identity, covered criteria, artifact links and independent observations. |
 | Next safe action and budget | One executable next action within approval, or the precise stop condition, with time and retries remaining. |
 
-After a verified milestone, update the fields by name; reread the saved record and reconcile it with primary evidence. Keep the migration matrix and findings ledger alongside durable private artifacts, not in scratch. Use [planning and decisions](../planning-and-decisions/SKILL.md) for changes to objective order and approval. Read [handoff and evidence](references/handoff-and-evidence.md) before transfers, notices, or closure; use [code review](../code-review/SKILL.md) to establish which observations are valid for this candidate.
+The authorized writer checks the previous saved state, updates only changed fields by name, appends a separate history event, then rereads and reconciles with primary evidence. Use [planning and decisions](../planning-and-decisions/SKILL.md) for changes to order or approval. Keep the migration matrix and findings ledger with durable private artifacts. Read [handoff and evidence](references/handoff-and-evidence.md) before transfers, notices or closure; apply [code review](../code-review/SKILL.md) to the exact candidate.
 
 ## Pitfalls
 
-Do not send a notice unless authorized and the record is verified. Capture the delivery receipt and do not announce delivery without it. A current record is not a chronological transcript, and the existence, readability or seal of an artifact is not proof a test was appropriate or passed.
+Notify only with authorization and a verified record; capture the receipt before announcing delivery. A readable or sealed artifact does not establish a test's validity or outcome.
 
 ## Verification
 
-Check that another authorized reader can reconstruct the record's current state and independently pinned candidate without session memory. Run the closure evidence check with the actual current line numbers, separately retained candidate IDs and re-opened seal. `BLOCKED` or incomplete proof prevents closure. Keep historical warnings separate from current errors and do not close before resolving any ambiguity about which evidence is current.
+An authorized reader must be able to recover current state, the independently pinned candidate and one next action without session memory. Apply the closure check in the handoff reference; `BLOCKED`, ambiguous current evidence or incomplete proof prevents closure.

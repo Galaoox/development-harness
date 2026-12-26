@@ -6,11 +6,11 @@ For development of this shared harness itself, require an authorized independent
 
 | Gate | Orchestrator action | Stop when |
 | --- | --- | --- |
-| Intake | Identify the request type, Owner, consumer and observable result. Record the approved revision and boundaries, including whether the request is analysis-only. | Material permission or scope is unresolved. |
-| Design | Compare the current path, smallest viable change and credible alternative on the same failure. Record exclusions, rollback and evidence. When independent design audit is required, have an authorized reviewer challenge the full design before execution. | The audit identifies an unresolved material defect or required reviewer is unavailable. |
-| Execution | Assign one bounded writer with its own session for this objective, exact checkout and baseline. Account for active processes and protected changes. | Root, revision, protected work or effective permissions differ, or a stop/attempt limit is reached. |
-| Delivery | Independently inspect actual paths, tests, exact candidate and required observations; include all approved candidate states. Get the required independent candidate audit, not just the writer's smoke checks. | Proven failure, missing proof, stale candidate or unavailable required independence. |
-| Correction | Return bounded defects to the same writer where eligible. Recheck dependencies and exact candidate; renew required independent review after substantive changes. | Remedy crosses scope or prior writer control cannot be established. |
+| Intake | Confirm the Owner, request type and approved boundaries. Use the existing scope and proof; do not turn analysis into dispatch. | Material permission or scope is unresolved. |
+| Design | Compare no change, the smallest viable change and a credible alternative on the same failure. Use the plan's rollback and proof. | An unresolved design defect or missing required audit prevents implementation. |
+| Execution | Establish one bounded writer in a fresh session for this objective, with the exact checkout, baseline and control of processes and protected work. | Root, revision, protected work or permissions differ, or a stop limit is reached. |
+| Delivery | Compare actual paths, tests, candidate identity and independent observations, including all required variants. A smoke check is not a candidate audit. | Proven failure, missing proof, stale candidate or missing required independence. |
+| Correction | Reconcile ownership, dependencies and candidate state. Return bounded defects to the same writer where eligible. | Remedy crosses scope or writer control is unresolved. |
 | Closure | Record the verdict, evidence and next safe action. Evaluate what changed for the next objective. | Evidence is incomplete or independent acceptance remains pending. |
 
 Do not appoint reviewers or consume paid services without approval. If one person fills multiple roles, keep observations and author actions distinct; self-review cannot satisfy a mandatory independent gate. Acceptance never approves publication. Use the separate permission gates even if the operation would be routine.
