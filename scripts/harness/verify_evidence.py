@@ -4,8 +4,9 @@ First run: pass the reviewed --candidate (full SHA-256), --record, --current
 line numbers and --root. Retain the returned seal separately. Reopen with
 --expect SEAL and identical arguments. Use Markdown links or --require for
 all mandatory files (paths in ordinary prose are not links). Linked CSVs
-are matrices: unique ID,Evidencia columns; separate local paths with `;`.
-Resolve from each document. Only unselected record lines may be historical.
+are matrices unless declared with --attachment CSV or --zip-attachment ZIP MEMBER.
+Use exact root- or archive-relative paths for declarations. Matrix paths resolve
+from each document. Only unselected record lines may be historical.
 """
 import csv
 import io
@@ -27,6 +28,7 @@ ID = re.compile(r'(?i)(?<![\w-])[0-9a-f]{7,64}(?![\w-])')
 LABEL = re.compile(r'(?i)\b(?:candidato|candidate)\b[ *`:=\t]+([a-f0-9]{7,64})\b')
 DEVICE = re.compile(r'(?i)^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)')
 TEMP = {'scratch', 'tmp', 'temp'}
+MAX_TEXT = 16 * 1024**2
 FAILURES = (csv.Error, RecursionError, OSError, ValueError, RuntimeError, zipfile.BadZipFile, EOFError, zlib.error)
 
 
@@ -72,6 +74,12 @@ def relative(base, value):
     if not parts:
         raise ValueError('falta el nombre del archivo')
     return '/'.join(parts)
+
+
+def attachment_path(name, suffix):
+    if relative('', name) != name or not name.lower().endswith(suffix):
+        raise ValueError(f'se requiere una ruta canónica {suffix}: {name}')
+    return name
 
 
 def resolve(base, value, wiki, exists):
@@ -132,27 +140,36 @@ def inspect_text(name, content, expected):
     return list(links(text))
 
 
-def check_zip(path, expected):
+def check_zip(path, expected, attachments):
     # No extraction. Reject ambiguous names before using the ZIP index.
     with zipfile.ZipFile(path) as z:
         seen, files, total = set(), set(), 0
         for item in z.infolist():
-            name = item.filename.rstrip('/')
-            if (not name or relative('', name) != name or name.casefold() in seen
+            name = item.filename.removesuffix('/')
+            folded = name.casefold()
+            if (not name or relative('', name) != name or folded in seen
+                    or item.orig_filename != item.filename
                     or stat.S_ISLNK(item.external_attr >> 16) or item.flag_bits & 1):
                 raise ValueError('miembro ZIP ambiguo, cifrado o inseguro')
-            seen.add(name.casefold())
+            seen.add(folded)
             total += item.file_size
-            if not item.is_dir() and item.file_size:
-                files.add(name)
+            if not item.is_dir():
+                if item.file_size:
+                    files.add(name)
+                elif folded.endswith('.csv'):
+                    raise ValueError(f'CSV vacío en ZIP: {name}')
+        if attachments and not attachments <= files:
+            raise ValueError('adjunto ZIP ausente: ' + ', '.join(sorted(attachments - files)))
         if not files or total > 512 * 1024**2 or z.testzip() is not None:
             raise ValueError('ZIP vacío, mayor de 512 MiB descomprimido o CRC incorrecto')
         count = 0
         for name in sorted(files):
             if not name.lower().endswith(('.md', '.json', '.csv')):
                 continue
-            if z.getinfo(name).file_size > 16 * 1024**2:
+            if z.getinfo(name).file_size > MAX_TEXT:
                 raise ValueError('texto de más de 16 MiB en ZIP')
+            if attachments and name in attachments:
+                continue
             for target, wiki in inspect_text(name, z.read(name), expected):
                 resolve(str(PurePosixPath(name).parent), target, wiki, files.__contains__)
                 count += 1
@@ -198,7 +215,16 @@ def verify(args):
                     queue.append(target)
             except FAILURES as exc:
                 (errors if i in current else warnings).append(f'L{i}: {exc}')
-    queue.extend(relative('', x) for x in args.require)
+    required = [relative('', x) for x in args.require]
+    attachments = {attachment_path(name, '.csv') for name in args.attachment}
+    zip_attachments = {}
+    for archive, member in args.zip_attachment:
+        zip_attachments.setdefault(attachment_path(archive, '.zip'), set()).add(attachment_path(member, '.csv'))
+    if attachments.intersection(required):
+        raise ValueError('el mismo CSV se requiere como matriz y adjunto')
+    queue.extend(required)
+    queue.extend(sorted(attachments))
+    queue.extend(sorted(zip_attachments))
     for digest, target in args.sha256:
         name = relative('', target)
         if not re.fullmatch('[a-fA-F0-9]{64}', digest):
@@ -226,16 +252,22 @@ def verify(args):
             hashes[name] = sha.hexdigest()
             if name in digests and hashes[name] != digests[name]:
                 raise ValueError('SHA-256 distinto al registrado')
-            if p.suffix.lower() == '.zip':
-                inside += check_zip(p, expected)
-            elif p.suffix.lower() in ('.md', '.json', '.csv'):
-                if p.stat().st_size > 16 * 1024**2:
+            suffix = p.suffix.lower()
+            if name in attachments:
+                if not p.name.lower().endswith('.csv') or p.stat().st_size > MAX_TEXT:
+                    raise ValueError('adjunto CSV inválido o mayor de 16 MiB')
+            elif suffix == '.zip':
+                inside += check_zip(p, expected, zip_attachments.get(name))
+            elif name in zip_attachments:
+                raise ValueError('un adjunto ZIP requiere un archivo .zip')
+            elif suffix in ('.md', '.json', '.csv'):
+                if p.stat().st_size > MAX_TEXT:
                     raise ValueError('texto de más de 16 MiB')
                 data = p.read_bytes()
                 if hashlib.sha256(data).hexdigest() != hashes[name]:
                     raise ValueError('archivo inestable')
                 base = str(PurePosixPath(name).parent)
-                if p.suffix.lower() == '.csv':
+                if suffix == '.csv':
                     for key, target in matrix(data):
                         try:
                             queue.append(resolve(base, target, False, exists))
@@ -249,6 +281,9 @@ def verify(args):
         except FAILURES as exc:
             errors.append(f'{name}: {exc}')
     proof = dict(files=hashes, current=sorted(current), candidate=sorted(expected), record=record)
+    if attachments or zip_attachments:
+        proof['attachments'] = dict(csv=sorted(attachments),
+                                    zip_csv={name: sorted(members) for name, members in zip_attachments.items()})
     seal = hashlib.sha256(json.dumps(proof, sort_keys=True).encode()).hexdigest()
     if args.expect is not None and seal != args.expect:
         errors.append('entrega distinta de la revisada')
@@ -267,6 +302,10 @@ def main():
     parser.add_argument('--candidate', nargs='+', required=True, help='SHA-256 del candidato revisado')
     parser.add_argument('--require', action='append', default=[], metavar='FILE')
     parser.add_argument('--sha256', action='append', nargs=2, default=[], metavar=('HASH','FILE'))
+    parser.add_argument('--attachment', action='append', default=[], metavar='CSV',
+                        help='CSV opaco obligatorio, sin --require para el mismo archivo')
+    parser.add_argument('--zip-attachment', action='append', nargs=2, default=[], metavar=('ZIP','MEMBER'),
+                        help='CSV opaco obligatorio identificado por ZIP y miembro exactos')
     args = parser.parse_args()
     try:
         report = verify(args)

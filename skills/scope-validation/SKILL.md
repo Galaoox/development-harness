@@ -19,9 +19,9 @@ Use when a request is ambiguous, a proposed change overlaps existing behavior, o
 
 ## Procedure
 
-1. Name the affected user or consumer and trace its actual entry to the observable outcome. Show what breaks if nothing changes. Separate confirmed behavior from an assumption and from the capability that cannot be validated live today.
+1. Record the consumer, actual entry, observable benefit, exclusions (including paths) and proof once. Show what breaks without the work; distinguish verified behavior, assumptions and outcomes that cannot be validated live.
 2. Inspect existing generic coverage at the actual entry. Check UI state, subscriptions and configured versus effective behavior, including precedence, effective value type, defaults, and what changes with partial data versus missing or unknown data. Use [boundary comparisons](references/boundaries.md) when these states or different environments can explain the symptom.
-3. Compare no change, the smallest viable solution and a credible alternative on the same consumer failure. Carry forward only the behavior required to satisfy the approved result. Record excluded paths, protected effects and whether live testing is separately permitted.
+3. Compare no change, the smallest viable solution and a credible alternative on the same consumer failure. Limit the approved result to required behavior; identify protected effects and whether live testing is separately permitted.
 4. Pass material trade-offs and new effects to [planning and decisions](../planning-and-decisions/SKILL.md). When the disputed requirement is a business rule, use [business rule tracing](../business-rule-tracing/SKILL.md) to distinguish policy from implementation before changing anything.
 
 ## Pitfalls

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Streamlined objective guidance for direct skill use, handoffs and closure without removing approval or independent review gates.
+- Added exact CSV attachment declarations for closure evidence without changing seals for existing matrix packages. Tightened optional finished-phase evidence checks; matching delivery remains review-only.
 - Clarified assignment guidance pins, required local supplements, and separate Owner decisions for an update and continuation. Documented the exact scope of existing standing authorization for staging and local commits after technical acceptance.
 
 - Added an opt-in offline router bridge for objective-pinned guidance and observations. It uses the existing coordinator and the approved route map; native host ticket and loader integration are not supplied.

@@ -19,20 +19,20 @@ Use at intake, at an objective transition, or when an investigation or review un
 
 ## Procedure
 
-1. Begin with the consumer and observable goal, then order objectives by dependencies. Pin their approved scope, design choices, exclusions, owners, evidence, rollback and stop bounds. Use [scope validation](../scope-validation/SKILL.md) to expose assumptions and boundaries first.
-2. For each discovery, record owner, origin, evidence or hypothesis, alternatives, proposed scope, status, impact, next action and the smallest distinguishing check. Merge duplicates into their original record; reconcile disagreements and rejected options in place rather than starting parallel plans.
+1. Carry forward the consumer, observable benefit, exclusions and proof from [scope validation](../scope-validation/SKILL.md). In the same plan, order objectives by dependencies and pin approved scope, design, owners, rollback and stop bounds.
+2. Record discoveries with owner, origin, evidence or hypothesis, alternatives, proposed scope, status, impact and the smallest distinguishing check. Reconcile duplicates and rejected options in place; keep one current next action.
 3. Choose maintain, expand, redefine, split, replace, dismiss or defer. The disposition describes the plan; a separate permission determines whether anyone may execute it. Use [decision cases](references/decision-cases.md) when timing, retries, or adverse outcomes could reverse the choice. Record the recommended disposition, who decides and which check would change that decision.
 
 ## Impact of decisions on the plan
 
-- Before an objective: recheck its inputs, prior decisions, current checkout assumptions, dependencies, and permissions against [objective tracking](../objective-tracking/SKILL.md).
+- Before an objective: use [objective tracking](../objective-tracking/SKILL.md) to carry forward verified inputs and decisions; refresh changed or mutable dependencies, checkout facts and permissions.
 - During design: trace discoveries into the current objective, earlier findings, and downstream assumptions. Update the existing decision with the evidence and reason. Do not silently narrow a user benefit to make an alternative fit.
 - After implementation: distinguish intentional change from drift. Identify which checks the change invalidates and rerun just those or their agreed replacements; do not discard valid proof or use stale proof for changed inputs.
 - Before the next objective: reconcile unresolved blockers and deferred decisions with their owners. Amend order or dependencies in the same plan, and confirm whether the new scope needs approval.
 
 ## Pitfalls
 
-Do not turn a forecast, an accepted estimate, a rejected idea, or silence into execution permission. Don't carry a resolved decision as a new unresolved duplicate. Stop when a material scope, dependency or adverse outcome remains undecided.
+Planning is not dispatch. A forecast, accepted estimate, rejected idea or silence grants no execution permission. Stop when a material scope, dependency or adverse outcome remains undecided.
 
 ## Verification
 
